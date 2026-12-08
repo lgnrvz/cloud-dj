@@ -275,6 +275,38 @@ def _autodj_pick():
     }
     return AUTODJ_NEXT
 
+
+def _reserved_track(video_id):
+    """Return the track the player preloaded for this video id, if still claimable.
+
+    The player preloads /next-track's answer and then crossfades into it, so at
+    /advance time that exact track must win over a fresh pick — otherwise the
+    browser is handed a different song than the one already audible and cuts it.
+    """
+    global AUTODJ_NEXT
+    if not video_id:
+        return None
+    if AUTODJ_NEXT and _vid_of(AUTODJ_NEXT.get('url') or '') == video_id:
+        pick = {k: v for k, v in AUTODJ_NEXT.items() if k != 'genre'}
+        AUTODJ_NEXT = None
+        return pick
+    conn = get_db()
+    rows = conn.execute(
+        "SELECT * FROM queue WHERE status='pending' ORDER BY priority DESC, id ASC"
+    ).fetchall()
+    conn.close()
+    for r in rows:
+        if _vid_of(r['clean_url'] or r['youtube_url']) == video_id:
+            return {
+                'id': r['id'],
+                'url': r['clean_url'] or r['youtube_url'],
+                'title': r['title'],
+                'username': r['username'],
+                'is_auto_dj': False,
+                'has_history': True,
+            }
+    return None
+
 # Signup rate limit: track IP -> last signup timestamp (seconds)
 _signup_cooldown = {}  # IP -> timestamp
 SIGNUP_COOLDOWN_SECONDS = 0  # No cooldown for LAN use
@@ -1384,6 +1416,7 @@ def _prepare_video(video_id):
             return path
         fmt = ('bv*[ext=mp4][vcodec^=avc1][height<=720]+ba[ext=m4a]/'
                'bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b')
+        print(f'[prep] {video_id}: downloading', flush=True)
         cmd = _ytdlp_base() + [
             '-f', fmt, '--merge-output-format', 'mp4',
             '--no-playlist', '--no-warnings', '--retries', '3',
@@ -1708,6 +1741,9 @@ def next_track():
         track = {k: v for k, v in pick.items() if k != 'genre'}
         track['source'] = 'autodj'
     track['video_id'] = _vid_of(track['url'])
+    print(f'[next] src={track.get("source")} id={track.get("id")} '
+          f'vid={track.get("video_id")} title={(track.get("title") or "")[:40]}',
+          flush=True)
     return jsonify({'track': track, 'crossfade': crossfade,
                     'autodj_genre': get_setting('autodj_genre')})
 
@@ -1724,6 +1760,8 @@ def advance():
     """
     global NOW_PLAYING
     current_id = NOW_PLAYING.get('id')
+    current_vid = _vid_of(NOW_PLAYING.get('url') or '')
+    want_vid = (request.args.get('video_id') or '').strip()
 
     # Mark current as played if it's a real queue item (never resurrect a 'failed' one)
     if current_id and current_id > 0:
@@ -1732,6 +1770,30 @@ def advance():
                      (current_id,))
         conn.commit()
         conn.close()
+
+    # The player crossfaded into the track it preloaded: honour that instead of
+    # picking again. Picking again hands the browser a DIFFERENT track than the
+    # one already audible, and the client cuts the audible one to load it.
+    preloaded = _reserved_track(want_vid)
+    print(f'[adv] current={current_id}/{current_vid or "-"} want={want_vid or "-"} '
+          f'preloaded={(preloaded or {}).get("id")} reused={bool(preloaded)}',
+          flush=True)
+
+    if preloaded:
+        NOW_PLAYING = {k: v for k, v in preloaded.items() if k != 'genre'}
+        if (NOW_PLAYING.get('id') or 0) > 0:
+            conn = get_db()
+            conn.execute("UPDATE queue SET status='playing' WHERE id=?",
+                         (NOW_PLAYING['id'],))
+            conn.commit()
+            conn.close()
+        if preloaded.get('is_auto_dj'):
+            try:
+                n = int(get_setting('autodj_count', '0') or 0) + 1
+                set_setting('autodj_count', str(n))
+            except (TypeError, ValueError):
+                set_setting('autodj_count', '1')
+        return jsonify(_enrich_now(dict(NOW_PLAYING)))
 
     # Find next pending item
     next_item = get_next_pending()

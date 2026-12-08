@@ -1066,7 +1066,12 @@
         prevPlayingId = currentPlayingId;
         loadingNext = true;
         try {
-            const resp = await fetch('/advance', { method: 'POST' });
+            // Tell the server which track we actually crossfaded into, so it
+            // records THAT song instead of picking again (a fresh pick would
+            // make us cut the audible track to load a different one).
+            const advUrl = '/advance' + (target && target.video_id
+                ? '?video_id=' + encodeURIComponent(target.video_id) : '');
+            const resp = await fetch(advUrl, { method: 'POST' });
             const np = await resp.json();
             updateNowUi(np.title, np.username);
             currentTrackTitle = np.title || '';
@@ -1074,9 +1079,9 @@
             currentPlayingId = np.id;
             loadingNext = false;
             if (np.video_id && target && np.video_id !== target.video_id) {
-                // A queue item took the slot mid-song: honour it
-                await loadTrack(np);
-                return;
+                // Should not happen once the server honours the preload: keep
+                // playing what the room can hear and let the next advance sync.
+                console.warn('advance returned ' + np.video_id + ' but ' + target.video_id + ' is audible');
             }
             refreshQueueList();
             preloadNext();
