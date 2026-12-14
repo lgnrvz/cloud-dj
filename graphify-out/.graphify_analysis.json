@@ -3,14 +3,12 @@
     "0": [
       "app",
       "app_current_commit",
-      "app_rationale_469",
+      "app_rationale_714",
       "base64",
-      "datetime",
       "flask",
       "flask_login",
       "flask_socketio",
       "hashlib",
-      "json",
       "os",
       "random",
       "re",
@@ -18,9 +16,7 @@
       "shutil",
       "signal",
       "socket",
-      "sqlite3",
       "subprocess",
-      "sys",
       "threading",
       "time",
       "urllib_parse",
@@ -28,94 +24,142 @@
     ],
     "1": [
       "app_admin_change_password",
-      "app_admin_users",
       "app_ban_check",
       "app_ban_state",
       "app_check_password_hash",
       "app_forgot_password",
       "app_generate_password_hash",
       "app_init_db",
+      "app_load_user",
       "app_login",
-      "app_loved_songs",
       "app_rationale_13",
-      "app_rationale_1704",
+      "app_rationale_2158",
       "app_rationale_31",
-      "app_rationale_444",
       "app_rationale_53",
-      "app_rationale_629",
-      "app_rationale_685",
+      "app_rationale_689",
+      "app_rationale_840",
       "app_signup",
-      "before_request"
+      "app_user",
+      "app_user_init",
+      "before_request",
+      "user_loader",
+      "usermixin"
     ],
     "2": [
+      "app_admin_settings_crossfade",
+      "app_admin_settings_loudness",
       "app_advance",
+      "app_advance_from_failed",
       "app_auto_start",
+      "app_autodj_pick",
       "app_enrich_now",
+      "app_fail_current",
       "app_get_next_pending",
+      "app_get_setting",
+      "app_next_track",
       "app_now_playing",
       "app_queue",
-      "app_rationale_1377",
-      "app_rationale_1410",
-      "app_rationale_465",
-      "app_rationale_481",
-      "app_rationale_705",
-      "app_rationale_748",
+      "app_rationale_1460",
+      "app_rationale_1494",
+      "app_rationale_1715",
+      "app_rationale_1754",
+      "app_rationale_1814",
+      "app_rationale_2108",
+      "app_rationale_2136",
+      "app_rationale_218",
+      "app_rationale_280",
+      "app_rationale_536",
+      "app_rationale_710",
+      "app_rationale_726",
+      "app_rationale_916",
+      "app_rationale_959",
       "app_remove_item",
+      "app_reserved_track",
       "app_set_now_playing",
-      "app_skip"
+      "app_set_setting",
+      "app_skip",
+      "app_vid_of"
     ],
     "3": [
+      "app_add_from_loved",
       "app_admin",
+      "app_admin_history",
       "app_admin_love",
+      "app_admin_settings",
+      "app_admin_settings_chat",
+      "app_admin_settings_consecutive",
+      "app_admin_settings_leaderboard",
+      "app_admin_settings_suggested",
+      "app_admin_users",
+      "app_auto_advance",
+      "app_ban_user",
+      "app_clear_history",
       "app_clear_leaderboard",
       "app_clear_users",
       "app_export_csv",
       "app_get_db",
       "app_import_csv",
+      "app_index",
       "app_leaderboard",
+      "app_leaderboard_enabled",
       "app_logout",
+      "app_love_toggle",
+      "app_loved_songs",
+      "app_proxy_video",
+      "app_rationale_1110",
+      "app_rationale_1159",
+      "app_rationale_1222",
+      "app_rationale_1537",
+      "app_rationale_1601",
+      "app_rationale_1866",
+      "app_rationale_1902",
+      "app_rationale_1937",
+      "app_rationale_1955",
+      "app_rationale_2029",
+      "app_rationale_2041",
+      "app_rationale_2064",
+      "app_rationale_2082",
+      "app_rationale_2095",
+      "app_rationale_896",
+      "app_remove_loved",
       "app_remove_user",
       "app_reorder",
+      "app_replay_from_history",
       "app_save_score",
-      "login_required"
+      "app_scoring_enabled",
+      "app_search_history",
+      "app_unban_user",
+      "login_required",
+      "route"
     ],
     "4": [
-      "app_admin_settings",
-      "app_admin_settings_leaderboard",
-      "app_admin_settings_suggested",
-      "app_index",
-      "app_leaderboard_enabled",
-      "app_love_toggle",
-      "app_proxy_video",
-      "app_rationale_1249",
-      "app_rationale_1637",
-      "app_rationale_1678",
-      "app_scoring_enabled",
-      "route"
+      "readme",
+      "readme_cloud_dj",
+      "readme_features",
+      "readme_install",
+      "readme_linux_raspberry_pi",
+      "readme_login",
+      "readme_mac",
+      "readme_tech",
+      "readme_windows_installer_script",
+      "readme_windows_recommended_one_file_exe"
     ],
     "5": [
       "app_add",
-      "app_add_from_loved",
-      "app_auto_advance",
       "app_clean_yt_url",
       "app_fetch_title",
-      "app_rationale_1313",
-      "app_rationale_1916",
-      "app_rationale_417",
-      "app_rationale_892",
-      "app_replay_from_history",
+      "app_rationale_2370",
+      "app_rationale_662",
       "app_run_ytdl"
     ],
     "6": [
       "app_cached_video_path",
-      "app_direct_video",
       "app_muxed_video",
       "app_prepare_video",
       "app_prune_video_cache",
-      "app_rationale_1154",
-      "app_rationale_1166",
-      "app_rationale_1209",
-      "app_rationale_1224",
+      "app_rationale_1386",
+      "app_rationale_1398",
+      "app_rationale_1446",
       "app_video_lock",
       "app_ytdlp_base"
     ],
@@ -134,7 +178,7 @@
     "8": [
       "app_admin_system",
       "app_lan_ip",
-      "app_rationale_1491",
+      "app_rationale_1895",
       "app_rationale_91",
       "app_read_proc",
       "app_system_stats",
@@ -152,116 +196,210 @@
       "app_apply_loudness",
       "app_loudness_sidecar",
       "app_measure_loudness",
-      "app_rationale_1048",
-      "app_rationale_1067"
+      "app_rationale_1276",
+      "app_rationale_1295"
     ],
     "11": [
       "app_handle_connect",
       "app_handle_react_message",
       "app_handle_send_message",
-      "app_rationale_2014",
+      "app_rationale_2468",
       "on"
     ],
     "12": [
-      "app_load_user",
-      "app_user",
-      "app_user_init",
-      "user_loader",
-      "usermixin"
+      "app_direct_video",
+      "app_fail_current_video",
+      "app_rationale_1478",
+      "app_rationale_1505"
     ],
     "13": [
       "app_proxy_seg",
       "app_proxy_seg_generate",
-      "app_rationale_1278"
+      "app_rationale_1566"
     ],
     "14": [
-      "app_rationale_959",
+      "after_request",
+      "app_no_stale_pages",
+      "app_rationale_176"
+    ],
+    "15": [
+      "github_workflows_build_windows",
+      "github_workflows_build_windows_build_runs_on",
+      "github_workflows_build_windows_build_steps",
+      "github_workflows_build_windows_jobs",
+      "github_workflows_build_windows_jobs_build",
+      "github_workflows_build_windows_name",
+      "github_workflows_build_windows_on",
+      "github_workflows_build_windows_on_push",
+      "github_workflows_build_windows_on_workflow_dispatch",
+      "github_workflows_build_windows_permissions",
+      "github_workflows_build_windows_permissions_contents",
+      "github_workflows_build_windows_push_tags",
+      "github_workflows_build_windows_steps_if",
+      "github_workflows_build_windows_steps_name",
+      "github_workflows_build_windows_steps_run",
+      "github_workflows_build_windows_steps_uses",
+      "github_workflows_build_windows_steps_with",
+      "github_workflows_build_windows_with_files",
+      "github_workflows_build_windows_with_name",
+      "github_workflows_build_windows_with_path",
+      "github_workflows_build_windows_with_python_version",
+      "github_workflows_build_windows_with_retention_days"
+    ],
+    "16": [
+      "datetime",
+      "import_genres",
+      "json",
+      "sqlite3",
+      "sys"
+    ],
+    "17": [
+      "app_rationale_1177",
       "app_stream_audio",
       "app_stream_audio_generate"
     ],
-    "15": [
-      "app_admin_history",
-      "app_rationale_1551"
-    ],
-    "16": [
-      "app_admin_settings_chat",
-      "app_rationale_1691"
-    ],
-    "17": [
-      "app_admin_settings_consecutive",
-      "app_rationale_1660"
-    ],
     "18": [
-      "app_ban_user",
-      "app_rationale_1498"
+      "deploy_clouddj",
+      "deploy_clouddj_say"
     ],
     "19": [
-      "app_clear_history",
-      "app_rationale_1625"
+      "probe2_mobapprfid",
+      "probe2_mobapprfid_l"
     ],
     "20": [
       "app_downloads",
-      "app_rationale_1841"
+      "app_rationale_2295"
     ],
     "21": [
       "app_inject_commit",
       "context_processor"
     ],
     "22": [
-      "app_rationale_1004",
-      "app_search_history"
+      "probe4_env",
+      "probe4_env_l"
     ],
     "23": [
-      "app_rationale_1339",
-      "app_suggested"
+      "app_album_genre",
+      "app_deezer_json",
+      "app_ensure_genre",
+      "app_ensure_genre_work",
+      "app_lookup_genre",
+      "app_parse_artist_title",
+      "app_rationale_1627",
+      "app_rationale_561",
+      "app_rationale_586",
+      "app_rationale_615",
+      "app_suggested",
+      "app_suggested_genre_pool",
+      "app_suggested_payload",
+      "app_suggested_vid_of"
     ],
     "24": [
-      "app_rationale_1533",
-      "app_unban_user"
+      "probe_mobapprfid",
+      "probe_mobapprfid_l"
     ],
     "25": [
-      "app_rationale_941",
-      "app_remove_loved"
+      "step1_stage_swap",
+      "step1_stage_swap_l"
     ],
     "26": [
       "backup",
       "backup_sh__entry"
+    ],
+    "27": [
+      "step2_launch",
+      "step2_launch_l"
+    ],
+    "28": [
+      "step3_shortcut_verify",
+      "step3_shortcut_verify_l"
+    ],
+    "29": [
+      "step4_guard_fix",
+      "step4_guard_fix_l"
+    ],
+    "30": [
+      "step5_guard_retest",
+      "step5_guard_retest_l"
+    ],
+    "31": [
+      "step6_guard_direct",
+      "step6_guard_direct_l"
+    ],
+    "32": [
+      "probe3_mobapprfid"
     ]
   },
   "cohesion": {
-    "0": 0.08333333333333333,
-    "1": 0.1111111111111111,
-    "2": 0.2,
-    "3": 0.2564102564102564,
-    "4": 0.16666666666666666,
-    "5": 0.2,
-    "6": 0.18181818181818182,
+    "0": 0.1,
+    "1": 0.1,
+    "2": 0.09848484848484848,
+    "3": 0.07918367346938776,
+    "4": 0.2,
+    "5": 0.4,
+    "6": 0.2222222222222222,
     "7": 0.4222222222222222,
     "8": 0.2857142857142857,
     "9": 0.6,
     "10": 0.4,
     "11": 0.4,
-    "12": 0.4,
+    "12": 0.5,
     "13": 0.6666666666666666,
     "14": 0.6666666666666666,
-    "15": 1.0,
-    "16": 1.0,
-    "17": 1.0,
+    "15": 0.09090909090909091,
+    "16": 0.4,
+    "17": 0.6666666666666666,
     "18": 1.0,
     "19": 1.0,
     "20": 1.0,
     "21": 1.0,
     "22": 1.0,
-    "23": 1.0,
+    "23": 0.16483516483516483,
     "24": 1.0,
     "25": 1.0,
-    "26": 1.0
+    "26": 1.0,
+    "27": 1.0,
+    "28": 1.0,
+    "29": 1.0,
+    "30": 1.0,
+    "31": 1.0,
+    "32": 1.0
   },
   "gods": [
     {
       "id": "app_get_db",
       "label": "get_db()",
-      "degree": 45
+      "degree": 50
+    },
+    {
+      "id": "app_advance",
+      "label": "advance()",
+      "degree": 12
+    },
+    {
+      "id": "app_enrich_now",
+      "label": "_enrich_now()",
+      "degree": 11
+    },
+    {
+      "id": "app_set_now_playing",
+      "label": "set_now_playing()",
+      "degree": 11
+    },
+    {
+      "id": "app_get_next_pending",
+      "label": "get_next_pending()",
+      "degree": 10
+    },
+    {
+      "id": "app_get_setting",
+      "label": "get_setting()",
+      "degree": 10
+    },
+    {
+      "id": "app_suggested",
+      "label": "suggested()",
+      "degree": 10
     },
     {
       "id": "app_prepare_video",
@@ -269,58 +407,17 @@
       "degree": 9
     },
     {
-      "id": "app_advance",
-      "label": "advance()",
+      "id": "app_advance_from_failed",
+      "label": "_advance_from_failed()",
       "degree": 8
     },
     {
-      "id": "app_enrich_now",
-      "label": "_enrich_now()",
+      "id": "app_autodj_pick",
+      "label": "_autodj_pick()",
       "degree": 8
-    },
-    {
-      "id": "app_get_next_pending",
-      "label": "get_next_pending()",
-      "degree": 8
-    },
-    {
-      "id": "app_set_now_playing",
-      "label": "set_now_playing()",
-      "degree": 8
-    },
-    {
-      "id": "app_skip",
-      "label": "skip()",
-      "degree": 8
-    },
-    {
-      "id": "app_add",
-      "label": "add()",
-      "degree": 8
-    },
-    {
-      "id": "app_auto_advance",
-      "label": "auto_advance()",
-      "degree": 8
-    },
-    {
-      "id": "app_admin_change_password",
-      "label": "admin_change_password()",
-      "degree": 7
     }
   ],
   "surprises": [
-    {
-      "source": "login()",
-      "target": "User",
-      "source_files": [
-        "app.py",
-        "app.py"
-      ],
-      "confidence": "EXTRACTED",
-      "relation": "calls",
-      "note": "Bridges community 12 → community 1"
-    },
     {
       "source": "admin_change_password()",
       "target": "get_db()",
@@ -331,17 +428,6 @@
       "confidence": "EXTRACTED",
       "relation": "calls",
       "note": "Bridges community 1 → community 3"
-    },
-    {
-      "source": "admin_change_password()",
-      "target": "route",
-      "source_files": [
-        "app.py",
-        ""
-      ],
-      "confidence": "EXTRACTED",
-      "relation": "references",
-      "note": "Bridges community 1 → community 4"
     },
     {
       "source": "_prepare_video()",
@@ -364,33 +450,65 @@
       "confidence": "EXTRACTED",
       "relation": "calls",
       "note": "Bridges community 11 → community 3"
+    },
+    {
+      "source": "direct_video()",
+      "target": "_prepare_video()",
+      "source_files": [
+        "app.py",
+        "app.py"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "note": "Bridges community 12 → community 6"
+    },
+    {
+      "source": "direct_video()",
+      "target": "login_required",
+      "source_files": [
+        "app.py",
+        ""
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "note": "Bridges community 12 → community 3"
     }
   ],
   "questions": [
     {
       "type": "bridge_node",
-      "question": "Why does `get_db()` connect `Community 3` to `Community 0`, `Community 1`, `Community 2`, `Community 4`, `Community 5`, `Community 11`, `Community 12`, `Community 14`, `Community 15`, `Community 18`, `Community 19`, `Community 22`, `Community 23`, `Community 24`, `Community 25`?",
-      "why": "High betweenness centrality (0.062) - this node is a cross-community bridge."
+      "question": "Why does `get_db()` connect `Admin Settings and Loved Songs` to `Flask App Core Setup`, `Admin Authentication and Security`, `Track Playback and Auto-DJ`, `YouTube URL and Title Fetching`, `Chat and Reaction Handling`, `Queue Audio Streaming`, `Song Suggestions and Genre Lookup`?",
+      "why": "High betweenness centrality (0.040) - this node is a cross-community bridge."
     },
     {
       "type": "low_cohesion",
-      "question": "Should `Community 0` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.08333333333333333 - nodes in this community are weakly interconnected."
+      "question": "Should `Flask App Core Setup` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.1 - nodes in this community are weakly interconnected."
     },
     {
       "type": "bridge_node",
-      "question": "Why does `_system_stats()` connect `Community 8` to `Community 0`?",
-      "why": "High betweenness centrality (0.021) - this node is a cross-community bridge."
+      "question": "Why does `suggested()` connect `Song Suggestions and Genre Lookup` to `Flask App Core Setup`, `Track Playback and Auto-DJ`, `Admin Settings and Loved Songs`?",
+      "why": "High betweenness centrality (0.022) - this node is a cross-community bridge."
     },
     {
       "type": "low_cohesion",
-      "question": "Should `Community 1` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected."
+      "question": "Should `Admin Authentication and Security` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.1 - nodes in this community are weakly interconnected."
     },
     {
       "type": "bridge_node",
-      "question": "Why does `proxy_seg()` connect `Community 13` to `Community 0`, `Community 3`, `Community 4`?",
-      "why": "High betweenness centrality (0.021) - this node is a cross-community bridge."
+      "question": "Why does `proxy_seg()` connect `HLS Segment Proxy` to `Flask App Core Setup`, `Admin Settings and Loved Songs`?",
+      "why": "High betweenness centrality (0.011) - this node is a cross-community bridge."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `Track Playback and Auto-DJ` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.09848484848484848 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `Admin Settings and Loved Songs` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.07918367346938776 - nodes in this community are weakly interconnected."
     }
   ]
 }
