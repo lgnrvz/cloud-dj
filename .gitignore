@@ -14,3 +14,7 @@ graphify-out/cache/
 video_cache/
 logs/
 
+graphify-out/.graphify_labels.pending.json
+graphify-out/.graphify_build_state.json
+graphify-out/.graphify_partition_cache.json
+graphify-out/20*/
