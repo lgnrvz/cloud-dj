@@ -1160,7 +1160,7 @@ def add_from_loved(loved_id):
         conn.close()
         return jsonify({'error': 'Not found'}), 404
     existing = conn.execute(
-        "SELECT id FROM queue WHERE user_id=? AND clean_url=? AND status != 'played'",
+        "SELECT id FROM queue WHERE user_id=? AND clean_url=? AND status IN ('pending','playing')",
         (current_user.id, song['clean_url'])
     ).fetchone()
     if existing:
@@ -1626,7 +1626,7 @@ def replay_from_history(item_id):
         conn.close()
         return jsonify({'error': 'Not found'}), 404
     existing = conn.execute(
-        "SELECT id FROM queue WHERE clean_url=? AND status != 'played'",
+        "SELECT id FROM queue WHERE clean_url=? AND status IN ('pending','playing')",
         (item['clean_url'],)
     ).fetchone()
     if existing:
@@ -2368,7 +2368,7 @@ def import_csv():
             continue
         clean = 'https://www.youtube.com/watch?v=' + m.group(1)
         existing = conn.execute(
-            "SELECT id FROM queue WHERE clean_url=? AND status != 'played'",
+            "SELECT id FROM queue WHERE clean_url=? AND status IN ('pending','playing')",
             (clean,)
         ).fetchone()
         if existing:
