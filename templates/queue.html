@@ -908,6 +908,11 @@
             // Auto-refresh queue list when count changes (e.g. another user added)
             if (lastQueueCount !== -1 && lastQueueCount !== np.queue_count) {
                 if (typeof refreshQueueList === 'function') refreshQueueList();
+                // A song was queued (or dropped) mid-track. The standby buffer
+                // still holds the Auto-DJ pick from when nothing was queued, so
+                // at song end Auto-DJ would jump ahead of the queue. Re-ask for
+                // the next track — a pending item always wins the slot.
+                if (!crossfadeInProgress && !loadingNext && video.src) preloadNext();
             }
             lastQueueCount = np.queue_count;
 
