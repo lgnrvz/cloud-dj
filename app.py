@@ -658,15 +658,46 @@ def clean_yt_url(url):
         return f'https://www.youtube.com/watch?v={match.group(2)}'
     return None
 
-def run_ytdl(args, timeout=20):
-    """Run yt-dlp with the correct Node.js path.
-    Newer yt-dlp versions auto-detect Node — older ones need --js-runtimes.
+def _ytdlp_cookie_args():
+    """Cookies to get past YouTube's "Sign in to confirm you're not a bot" wall.
+
+    That wall is per-IP and hits every player client, and a yt-dlp upgrade does
+    not clear it — the cookies of a browser that is logged in do. Sources, in
+    order:
+      CLOUDDJ_COOKIES           -> --cookies <file>
+      CLOUDDJ_COOKIES_BROWSER   -> --cookies-from-browser <spec>
+      app_settings.ytdlp_cookies_browser
+      cookies.txt beside app.py
+    A browser spec carries the explicit profile path ("firefox:C:/Users/...
+    /Profiles/xxxx.default-release") because a service/SYSTEM account has no
+    browser profile of its own to guess from.
     """
-    base = [YTDLP]
-    # Only add --js-runtimes if NODE_PATH is not just 'node' (auto-detect handles it)
+    env_file = (os.environ.get('CLOUDDJ_COOKIES') or '').strip()
+    if env_file and os.path.isfile(env_file):
+        return ['--cookies', env_file]
+    browser = (os.environ.get('CLOUDDJ_COOKIES_BROWSER') or '').strip()
+    if not browser:
+        browser = (get_setting('ytdlp_cookies_browser') or '').strip()
+    if browser:
+        return ['--cookies-from-browser', browser]
+    local = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cookies.txt')
+    if os.path.isfile(local):
+        return ['--cookies', local]
+    return []
+
+
+def _ytdlp_base():
+    """Every yt-dlp call goes through here: node runtime + cookie source."""
+    cmd = [YTDLP]
     if NODE_PATH and NODE_PATH != 'node':
-        base += ['--js-runtimes', f'node:{NODE_PATH}']
-    cmd = base + args
+        cmd += ['--js-runtimes', f'node:{NODE_PATH}']
+    cmd += _ytdlp_cookie_args()
+    return cmd
+
+
+def run_ytdl(args, timeout=20):
+    """Run yt-dlp with the correct Node.js path and the YouTube cookies."""
+    cmd = _ytdlp_base() + args
     return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
 
 class User(UserMixin):
@@ -1188,10 +1219,7 @@ def stream_audio(item_id):
 
     def generate():
         # Build yt-dlp command (same logic as run_ytdl)
-        ytdl_cmd = [YTDLP]
-        if NODE_PATH and NODE_PATH != 'node':
-            ytdl_cmd += ['--js-runtimes', f'node:{NODE_PATH}']
-        ytdl_cmd += ['-f', 'bestaudio', '-q', '-o', '-', url]
+        ytdl_cmd = _ytdlp_base() + ['-f', 'bestaudio', '-q', '-o', '-', url]
         proc = subprocess.Popen(
             ytdl_cmd,
             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL
@@ -1236,13 +1264,6 @@ def search_history():
     return jsonify({
         'items': [{'id': r['id'], 'title': r['title']} for r in rows]
     })
-
-def _ytdlp_base():
-    cmd = [YTDLP]
-    if NODE_PATH and NODE_PATH != 'node':
-        cmd += ['--js-runtimes', f'node:{NODE_PATH}']
-    return cmd
-
 
 VIDEO_CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'video_cache')
 _video_locks = {}
